@@ -34,8 +34,9 @@ def measure(path):
     facts = {"file": str(path), "name": path.name, "size_mb": human_mb(path.stat().st_size)}
     with Image.open(path) as img:
         facts["format"] = img.format
-        facts["mode"] = img.mode
-        facts["width"], facts["height"] = img.size
+        (\"RGBA\", \"LA\", \"PA\")
+         img = ImageOps.exif_transpose(img)
+    
         facts["frames"] = getattr(img, "n_frames", 1)
 
         rgb = img.convert("RGB")
