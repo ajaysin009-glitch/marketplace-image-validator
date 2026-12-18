@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageChops
+    from PIL import Image, ImageChops, ImageOps
 except ImportError:
     sys.exit("Pillow is missing. Install it with:  pip install -r requirements.txt")
 
@@ -236,7 +236,7 @@ def main(argv=None):
     rules_path = Path(args.rules) if args.rules else Path(__file__).with_name("rules.json")
     if not rules_path.exists():
         sys.exit(f"Rules file not found: {rules_path}")
-    data = json.loads(rules_path.read_text())
+    data = json.loads(rules_path.read_text(encoding=\"utf-8\"))
     all_markets = data["marketplaces"]
 
     if args.marketplace == "all":
